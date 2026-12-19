@@ -27,6 +27,10 @@ static LIST_HEAD(ps_devices_list);
 
 static DEFINE_IDA(ps_player_id_allocator);
 
+static bool ignore_mic_mute_button;
+module_param(ignore_mic_mute_button, bool, 0644);
+MODULE_PARM_DESC(ignore_mic_mute_button, "DualSense: the mute button does not mute the microphone");
+
 #define HID_PLAYSTATION_VERSION_PATCH 0x8000
 
 enum PS_TYPE {
@@ -1552,7 +1556,7 @@ static int dualsense_parse_report(struct ps_device *ps_dev, struct hid_report *r
 	 * to mute/unmute audio at the hardware level.
 	 */
 	btn_mic_state = !!(ds_report->buttons[2] & DS_BUTTONS2_MIC_MUTE);
-	if (btn_mic_state && !ds->last_btn_mic_state) {
+	if (btn_mic_state && !ds->last_btn_mic_state && !ignore_mic_mute_button) {
 		scoped_guard(spinlock_irqsave, &ps_dev->lock) {
 			ds->update_mic_mute = true;
 			ds->mic_muted = !ds->mic_muted; /* toggle */
