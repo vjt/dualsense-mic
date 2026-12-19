@@ -9,4 +9,6 @@ the children at the console (joker, Batocera).
   button does nothing, the LED stays off). `git format-patch` from the Du Yijie commit gives the patches for
   Batocera's `board/batocera/x86/linux_patches/`.
 - `reader/ds5mic.py /dev/hidrawN`: turns the microphone on, decodes it, prints RMS and peak in dBFS every second.
+- `tools/yellstats.py capture.s16`: loudness of a `--raw` capture (1 s and 100 ms RMS percentiles, runs above a
+  threshold, loudest 10 s windows). `tools/ratecount.py SECONDS /dev/hidrawN...`: reports per second of each pad.
 - `docs/PROTOCOL.md`: the reports, where each fact comes from, what was measured.
